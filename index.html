@@ -2,10 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* default to the visitor's language; explicit choice (?lang=en / zh link) is remembered */
+(function(){try{var k='zr-lang',s;try{s=localStorage}catch(e){}
+if(/[?&]lang=en\b/.test(location.search)){s&&s.setItem(k,'en');return}
+var p=s&&s.getItem(k);if(p==='en')return;
+var l=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();
+if(p==='zh'||l.indexOf('zh')===0)location.replace('zh/'+location.hash)}catch(e){}})();</script>
+
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Zippy's Room: Learn &amp; Play</title>
 <meta name="description" content="A free, offline learning game designed for US kindergarten (ages 5–6): reading, math and thinking games plus classic board games with Zippy, a friendly little buddy. No ads, no in-app purchases, no data collected.">
 <link rel="icon" href="assets/icon.png">
+<link rel="alternate" hreflang="en" href="https://cck73823.github.io/zippysroom-site/">
+<link rel="alternate" hreflang="zh-Hant" href="https://cck73823.github.io/zippysroom-site/zh/">
 <style>
 :root{--navy:#1c2a4a;--yellow:#ffd23f;--ink:#1d2433;--muted:#5b6475;--bg:#fffdf6;--card:#fff;--blue:#2d6fd6;--orange:#f2a32a;--green:#17803f;--purple:#6b2f6e}
 *{box-sizing:border-box}
@@ -47,10 +56,13 @@ footer{background:var(--navy);color:#cfd6e6;padding:28px 0;font-size:.95em}
 footer a{color:var(--yellow)}
 @media (max-width:600px){.hero h1{font-size:1.8em}.shots img{height:360px}}
 .catshot{display:block;width:100%;height:auto;margin-top:14px;border-radius:14px;border:1px solid rgba(0,0,0,.08)}
+.lang{position:absolute;top:14px;right:20px;color:#fff;font-size:.9em;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 12px}
+.lang:hover{background:rgba(255,255,255,.12)}
+header.hero{position:relative}
 </style>
 </head>
 <body>
-<header class="hero"><div class="wrap">
+<header class="hero"><a class="lang" href="zh/?lang=zh" hreflang="zh-Hant" lang="zh-Hant">中文</a><div class="wrap">
   <img src="assets/icon.png" alt="Zippy, a friendly yellow buddy">
   <div>
     <h1>Zippy's Room: Learn &amp; Play</h1>

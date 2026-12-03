@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<script>/* default to the visitor's language; explicit choice (?lang=zh / zh link) is remembered */
+(function(){try{var k='zr-lang',s;try{s=localStorage}catch(e){}
+if(/[?&]lang=zh\b/.test(location.search)){s&&s.setItem(k,'zh');return}
+var p=s&&s.getItem(k);if(p==='zh')return;
+var l=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();
+if(p==='en'||l.indexOf('zh')!==0)location.replace('../'+location.hash)}catch(e){}})();</script>
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zippy's Room：邊學邊玩</title>
+<meta name="description" content="免費、可離線的學習遊戲，依美國幼稚園（5–6 歲）課程設計：閱讀、數學、思考遊戲，加上經典棋類遊戲，和可愛的小夥伴 Zippy 一起玩。無廣告、無內購、不收集任何資料。">
+<link rel="icon" href="../assets/icon.png">
+<link rel="alternate" hreflang="en" href="https://cck73823.github.io/zippysroom-site/">
+<link rel="alternate" hreflang="zh-Hant" href="https://cck73823.github.io/zippysroom-site/zh/">
+<style>
+:root{--navy:#1c2a4a;--yellow:#ffd23f;--ink:#1d2433;--muted:#5b6475;--bg:#fffdf6;--card:#fff;--blue:#2d6fd6;--orange:#f2a32a;--green:#17803f;--purple:#6b2f6e}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.7 system-ui,-apple-system,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--blue)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.hero{background:var(--navy);color:#fff;padding:56px 0 64px}
+.hero .wrap{display:flex;gap:36px;align-items:center;flex-wrap:wrap}
+.hero img{width:148px;height:148px;border-radius:32px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.hero h1{font-size:2.4em;line-height:1.15;margin:0 0 10px}
+.hero p{margin:0;font-size:1.15em;color:#dfe5f3;max-width:560px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 12px;font-size:.9em}
+section{padding:48px 0}
+h2{font-size:1.6em;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:var(--card);border-radius:18px;padding:20px;box-shadow:0 2px 10px rgba(20,30,60,.08)}
+.card h3{margin:0 0 6px;font-size:1.15em}
+.card p{margin:0;color:var(--muted)}
+.read{border-top:6px solid var(--blue)}.math{border-top:6px solid var(--orange)}.think{border-top:6px solid var(--green)}.play{border-top:6px solid var(--purple)}
+.shots{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.shots img{height:440px;border-radius:22px;box-shadow:0 4px 16px rgba(20,30,60,.18);scroll-snap-align:start;flex:none}
+ul.tick{list-style:none;padding:0;margin:0}
+ul.tick li{padding-left:30px;position:relative;margin:8px 0}
+ul.tick li:before{content:"✓";position:absolute;left:0;top:0;color:var(--green);font-weight:700}
+.alt{background:#fff}
+.btn{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;padding:10px 18px;border-radius:12px;font-weight:600}
+.btn:hover{background:#2b3d66}
+.cta{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin-top:16px}
+.badge img{display:block;height:54px;width:auto;border-radius:0;box-shadow:none}
+.cta .btn-alt{display:inline-block;color:#fff;border:2px solid var(--yellow);text-decoration:none;padding:9px 16px;border-radius:12px;font-weight:600}
+.cta .btn-alt:hover{background:rgba(255,210,63,.15)}
+.amz{display:inline-flex;flex-direction:column;justify-content:center;height:54px;padding:0 16px;background:#000;color:#fff;border:1px solid #a6a6a6;border-radius:9px;text-decoration:none;line-height:1.1;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.amz small{font-size:.68em;letter-spacing:.02em}
+.amz b{font-size:1.15em;font-weight:600}
+.amz:hover{border-color:var(--yellow)}
+.amz.sm{height:50px;padding:0 14px}
+footer{background:var(--navy);color:#cfd6e6;padding:28px 0;font-size:.95em}
+footer a{color:var(--yellow)}
+@media (max-width:600px){.hero h1{font-size:1.8em}.shots img{height:360px}}
+.catshot{display:block;width:100%;height:auto;margin-top:14px;border-radius:14px;border:1px solid rgba(0,0,0,.08)}
+.lang{position:absolute;top:14px;right:20px;color:#fff;font-size:.9em;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 12px}
+.lang:hover{background:rgba(255,255,255,.12)}
+header.hero{position:relative}
+</style>
+</head>
+<body>
+<header class="hero"><a class="lang" href="../?lang=en" hreflang="en" lang="en">English</a><div class="wrap">
+  <img src="../assets/icon.png" alt="Zippy，一隻友善的黃色小夥伴">
+  <div>
+    <h1>Zippy's Room：邊學邊玩</h1>
+    <p>簡短又好玩的學習遊戲，有可愛的小夥伴 Zippy 陪孩子一起學、一起玩。目前主要依美國幼稚園（5–6 歲）的課程設計。由一位家長為自己的幼稚園孩子打造。</p>
+    <div class="cta"><a class="badge" href="https://apps.apple.com/us/app/zippys-room-learn-play/id6819419991" aria-label="在 App Store 下載 Zippy's Room"><img src="../assets/app-store-badge.svg" alt="Download on the App Store" width="162" height="54"></a><a class="amz" href="https://www.amazon.com/dp/B0HPWBN1SH" aria-label="在 Amazon Appstore 取得 Zippy's Room（Fire 平板）"><small>Available at</small><b>Amazon Appstore</b></a><a class="btn-alt" href="#beta">Android：加入搶先測試</a></div>
+    <div class="pills"><span class="pill">幼稚園 · 5–6 歲</span><span class="pill">免費</span><span class="pill">無廣告</span><span class="pill">無內購</span><span class="pill">可離線使用</span><span class="pill">不收集資料</span></div>
+  </div>
+</div></header>
+
+<section><div class="wrap">
+  <h2>先學習，再玩耍</h2>
+  <p style="color:var(--muted);margin-top:-6px">學習內容跟著美國幼稚園的教學進度：大小寫字母、自然發音、初步閱讀與拼字，以及 100 以內的數字。孩子完成學習遊戲就能賺金幣，再用金幣玩棋類遊戲、買點心餵 Zippy，或在 Zippy 的房間裡解鎖好玩的驚喜。每個遊戲都會配合孩子調整難度：連續答對幾題就稍微變難，答錯了就放慢一點。<b>App 內的學習內容與語音為英文</b>，也很適合想讓孩子接觸英文的家庭。</p>
+  <div class="grid" style="margin-top:20px">
+    <div class="card read"><h3>閱讀 Read</h3><p>描寫字母（小寫、大寫及數字 0–9）、拍手數音節、辨認開頭、中間與結尾的音、押韻，以及初步拼字。</p><img class="catshot" src="../assets/games-read.jpg" alt="閱讀遊戲：Tracing、Clap!、Sounds、Rhyme、Spell" loading="lazy"></div>
+    <div class="card math"><h3>數學 Math</h3><p>數數（包括比多、比少、一樣多）、加法、減法、湊 10、十幾的數、形狀、比大小與排順序，以及到 100 的數線。</p><img class="catshot" src="../assets/games-math.jpg" alt="數學遊戲：Counting、Addition、Take Away、Make 10、Teen Numbers、Compare、Shapes、Number Line" loading="lazy"></div>
+    <div class="card think"><h3>思考 Think</h3><p>找規律、記憶配對、用箭頭寫簡單程式、旋轉圖形、找不同、故事排序（30 組圖畫故事）、塞車滑塊解謎（Traffic Jam）和造路遊戲（Road Builder）。</p><img class="catshot" src="../assets/games-think.jpg" alt="思考遊戲：Patterns、Memory、Coding、Turn It!、Odd One、Story Order、Traffic Jam、Road Builder" loading="lazy"></div>
+    <div class="card play"><h3>遊戲 Play</h3><p><b>連成一線：</b>圈圈叉叉、五子棋、四子棋（Connect 4）。<br><b>吃子類：</b>西洋棋、象棋、暗棋、西洋跳棋。<br><b>其他：</b>黑白棋、顏色卡牌遊戲、插棋（pegs）。<br>每個遊戲都有適合孩子的難度和提示。</p></div>
+    <div class="card"><h3>Zippy 的房間</h3><p>用金幣幫 Zippy 買點心和正餐（超過 20 種食物，每種都有不同反應），幫他淋浴或泡澡、刷牙，用驚喜配件幫他打扮，還要趕走調皮的毛球怪：泥巴怪 Muddy、火焰怪 Fiery 和冰冰怪 Icy。</p></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>看看 App 裡面</h2>
+  <div class="shots">
+    <img src="../assets/shot-1-home.jpg" alt="主畫面：Zippy、Learn 與 Play 分頁，以及閱讀、數學、思考分類">
+    <img src="../assets/shot-2-tracing.jpg" alt="描寫字母，有編號的起筆點">
+    <img src="../assets/shot-3-counting.jpg" alt="數數遊戲">
+    <img src="../assets/shot-4-chess.jpg" alt="和 Zippy 下西洋棋">
+    <img src="../assets/shot-5-room.jpg" alt="Zippy 的房間，可以餵 Zippy 吃東西">
+    <img src="../assets/shot-6-play.jpg" alt="棋類遊戲選單">
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>也為家長設計</h2>
+  <ul class="tick">
+    <li><b>健康的螢幕時間：</b>平靜的視覺計時器、每次玩一小段，最後以溫柔的「Zippy 想睡了」結束。沒有連續打卡、不會一直催促，也沒有停不下來的無限循環。</li>
+    <li><b>由您設定時間：</b>可設定每次遊玩多久（最長 20 分鐘，預設 10 分鐘），也可以設定每天最多玩多久。每次結束後，要休息 30 分鐘才能再開始。想多玩一下？大人可以直接在「Zippy 想睡了」畫面解鎖額外時間。</li>
+    <li><b>家長專區</b>有上鎖保護：設定每次遊玩時間與每日上限、在主畫面顯示或隱藏個別遊戲、音效與震動，還有「學習進度」頁面讓您看到孩子學了什麼。</li>
+    <li><b>重視隱私：</b>不用註冊帳號、沒有廣告、不追蹤、不需要網路。學習進度只存在裝置上和您自己的手機備份裡。</li>
+    <li><b>旅行好幫手：</b>完全離線也能玩，搭飛機或餐廳等上菜時都適用。</li>
+    <li>支援手機、折疊機和平板。語音為 AI 生成。</li>
+  </ul>
+</div></section>
+
+<section class="alt" id="download"><div class="wrap">
+  <h2>下載 Zippy's Room</h2>
+  <div class="grid">
+    <div class="card" id="ios"><h3>iPhone 與 iPad</h3><p>Zippy's Room 已在 App Store 上架。完全免費，沒有廣告，也沒有內購。</p><p style="margin-top:12px"><a class="badge" href="https://apps.apple.com/us/app/zippys-room-learn-play/id6819419991" aria-label="在 App Store 下載 Zippy's Room"><img src="../assets/app-store-badge.svg" alt="Download on the App Store" width="150" height="50" style="height:50px"></a></p></div>
+    <div class="card" id="fire"><h3>Amazon Fire 平板</h3><p>Zippy's Room 已在 Amazon Appstore 上架，支援 Fire 平板（以及裝有 Amazon Appstore 的裝置）。完全免費，沒有廣告，也沒有內購。</p><p style="margin-top:12px"><a class="amz sm" href="https://www.amazon.com/dp/B0HPWBN1SH" aria-label="在 Amazon Appstore 取得 Zippy's Room"><small>Available at</small><b>Amazon Appstore</b></a></p></div>
+    <div class="card" id="beta"><h3>Android：加入搶先測試</h3><p>Android 版還在 Google Play 正式上架前的測試階段。請填寫簡短的報名表，留下您在 Google Play 使用的 Gmail 地址。我們會把您加入測試名單，並寄給您從 Google Play 安裝 Zippy's Room 的連結。</p><p style="margin-top:12px"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfi07eS_n6Hr53SfpPqlzvyMoRsSfpom9KFTB2eM2_N8vfAcw/viewform">報名 Android 測試</a></p><p style="margin-top:8px">想用 Email？<a href="mailto:ckhomestation@gmail.com?subject=Zippy%27s%20Room%20Android%20beta&amp;body=Hi!%20I%27d%20like%20to%20help%20test%20Zippy%27s%20Room%20on%20Android.%0A%0AGmail%20address%20I%20use%20for%20Google%20Play%3A%20%0APhone%20or%20tablet%20model%3A%20%0AChild%27s%20age%20(optional)%3A%20%0A">用 Email 報名</a>（信件內容已幫您填好）。</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>支援與回饋</h2>
+  <p>發現問題或有好點子？歡迎填寫<a href="https://docs.google.com/forms/d/e/1FAIpQLSfcuDM8sjiGDBPPQiLgqTvGhPGb00bs0EiW5RneZxaE61EUYQ/viewform">意見回饋表單</a>（不需登入），或寄信到 <a href="mailto:ckhomestation@gmail.com">ckhomestation@gmail.com</a>，附上您的裝置型號和發生的狀況。每封信我們都會看。</p>
+  <p><a href="../privacy/">隱私權政策（英文）</a></p>
+</div></section>
+
+<footer><div class="wrap">© 2026 Zippy's Room · <a href="../privacy/">隱私權政策</a> · <a href="mailto:ckhomestation@gmail.com">聯絡我們</a></div></footer>
+</body>
+</html>
